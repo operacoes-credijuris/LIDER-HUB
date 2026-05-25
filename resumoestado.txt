@@ -1,0 +1,23 @@
+Purpose
+Automatizar o recebimento de leads do Leadster e criação de contatos no CRM LiderHub via n8n (workflow Leadster → LiderHub, cliente CMR Advogados), com classificação automática por tese jurídica e handoff para agente de IA do LiderHub.
+
+Current state
+Concluído:
+
+Payload real do Leadster confirmado — chaves PT-BR em $json.body.lead.data.*
+Todos os UUIDs mapeados: connection ativa, agentes Amanda (Licitações) e Cláudio (Isenção IR)
+Credencial LiderHub API criada no n8n (x-company-key como header, chave sem prefixo)
+Arquitetura final definida: Z-API removido — LiderHub gerencia WhatsApp diretamente
+Config completa dos nodes Dados - Licitações e Dados - Isenção de IR entregue
+JSON do POST /v1/contacts documentado e pronto para colar
+Lógica do IF de tese definida (campo Participa de licitacoes contains "Sim" OR URL de referência contains "licitacoes")
+Config do IF de validação exist: true/false (pós-criação de contato) entregue
+Em andamento / não aplicado ainda:
+
+Nodes HTTP Request do LiderHub e IFs de validação ainda não foram configurados no n8n
+Branch de alerta para exist: false com opção de canal pendente (e-mail, Sheets, Slack)
+Teste end-to-end com pin data ainda não realizado
+Decisão pendente: qual canal usar para alertar leads com número inválido (e-mail, planilha, Slack ou combinação)
+
+Outcome
+A integração está tecnicamente mapeada do zero ao fim — sem bloqueios de credenciais ou incógnitas de API. O próximo passo imediato é: escolher o canal de alerta para exist: false, adicionar os 2 nodes HTTP Request + 2 nodes IF no workflow, testar com pin data usando o próprio WhatsApp como número de teste, e verificar se o agente IA (Amanda ou Cláudio) inicia a conversa automaticamente no LiderHub após criação.
